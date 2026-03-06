@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0ea5e9;
+  --color-secondary: #14b8a6;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 font-sans selection:bg-sky-100 selection:text-sky-900 antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(199,100%,95%,1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(187,100%,96%,1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(199,100%,95%,1) 0, transparent 50%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom "Shine" Animation Class */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(45deg);
+  transition: all 0.5s;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.shine-effect:hover::after {
+  opacity: 1;
+  left: 100%;
+  top: 100%;
+  transition: all 0.7s;
+}
+
+/* Glassmorphism for light theme */
+.glass-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
